@@ -1,0 +1,190 @@
+{
+  "winner_label": "V8_11_P19_4g_c8_5_lg0.001",
+  "beat_v7_gate": true,
+  "pillars": [
+    "P01_LGB_Glob_h16_14",
+    "P02_LGB_3WPool_ExactH_14",
+    "P04_LGB_Fam_h16_14",
+    "P05_LGB_Fam_4BW_14",
+    "P09_XGB_GPU_3WPool_14",
+    "P11b_CB_GPU_h16_14",
+    "P14b_LGB_Glob_Rec_14",
+    "P14c_LGB_Fam_Rec_14",
+    "P19_XGB_GPU_Glob_Rec_14",
+    "P13_DL_Seq2Seq_MultiOut_16",
+    "P12_Ridge_MH_Interact_15"
+  ],
+  "active_pillars": [
+    "P01_LGB_Glob_h16_14",
+    "P02_LGB_3WPool_ExactH_14",
+    "P04_LGB_Fam_h16_14",
+    "P05_LGB_Fam_4BW_14",
+    "P09_XGB_GPU_3WPool_14",
+    "P11b_CB_GPU_h16_14",
+    "P14b_LGB_Glob_Rec_14",
+    "P14c_LGB_Fam_Rec_14",
+    "P19_XGB_GPU_Glob_Rec_14",
+    "P13_DL_Seq2Seq_MultiOut_16",
+    "P12_Ridge_MH_Interact_15"
+  ],
+  "active_tree_fallback": [
+    "P01_LGB_Glob_h16_14",
+    "P02_LGB_3WPool_ExactH_14",
+    "P04_LGB_Fam_h16_14",
+    "P05_LGB_Fam_4BW_14",
+    "P09_XGB_GPU_3WPool_14",
+    "P11b_CB_GPU_h16_14",
+    "P14b_LGB_Glob_Rec_14",
+    "P14c_LGB_Fam_Rec_14",
+    "P19_XGB_GPU_Glob_Rec_14"
+  ],
+  "max_weight_per_active_pillar": {
+    "P01_LGB_Glob_h16_14": 0.048820928756570646,
+    "P02_LGB_3WPool_ExactH_14": 0.15426116783221056,
+    "P04_LGB_Fam_h16_14": 0.22471856706181553,
+    "P05_LGB_Fam_4BW_14": 0.12509477583691953,
+    "P09_XGB_GPU_3WPool_14": 0.16582482472516413,
+    "P11b_CB_GPU_h16_14": 0.2915081465250287,
+    "P14b_LGB_Glob_Rec_14": 0.1481411772734454,
+    "P14c_LGB_Fam_Rec_14": 0.2420081503390083,
+    "P19_XGB_GPU_Glob_Rec_14": 0.28538085508115457,
+    "P13_DL_Seq2Seq_MultiOut_16": 0.08000000000000002,
+    "P12_Ridge_MH_Interact_15": 0.05
+  },
+  "n_groups": 4,
+  "group_labels": [
+    "D1_2",
+    "D3_7",
+    "D8_14",
+    "D15_16"
+  ],
+  "lam_glob": 0.0005,
+  "lam_g": 0.001,
+  "lam_sm": 0.001,
+  "caps": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.08,
+    0.05
+  ],
+  "gate_school": true,
+  "zero_rule": "zero_90d_excl_school",
+  "lofo_folds": [
+    0.3768887218126035,
+    0.381963368249103,
+    0.3629514706477974,
+    0.37332112991591243,
+    0.3723647525793299
+  ],
+  "lofo_mean_3f": 0.37393452023650137,
+  "lofo_mean_5f": 0.3734978886409493,
+  "lofo_std_5f": 0.006256265148814477,
+  "v7_ref_5f": 0.3735569609090288,
+  "group_weights": {
+    "D1_2": {
+      "P01_LGB_Glob_h16_14": 2.965277829651892e-18,
+      "P02_LGB_3WPool_ExactH_14": 0.0,
+      "P04_LGB_Fam_h16_14": 0.1639290879320727,
+      "P05_LGB_Fam_4BW_14": 0.0789278486974173,
+      "P09_XGB_GPU_3WPool_14": 0.16582482472516416,
+      "P11b_CB_GPU_h16_14": 4.011638323831232e-18,
+      "P14b_LGB_Glob_Rec_14": 0.11231256879480307,
+      "P14c_LGB_Fam_Rec_14": 0.148773822737414,
+      "P19_XGB_GPU_Glob_Rec_14": 0.2853808550811546,
+      "P13_DL_Seq2Seq_MultiOut_16": 0.0448509920319741,
+      "P12_Ridge_MH_Interact_15": 6.827148747841676e-19
+    },
+    "D3_7": {
+      "P01_LGB_Glob_h16_14": 0.029181149420702244,
+      "P02_LGB_3WPool_ExactH_14": 0.0,
+      "P04_LGB_Fam_h16_14": 0.2095327586222404,
+      "P05_LGB_Fam_4BW_14": 0.034913156461894926,
+      "P09_XGB_GPU_3WPool_14": 0.10977402124603514,
+      "P11b_CB_GPU_h16_14": 0.06077026115633345,
+      "P14b_LGB_Glob_Rec_14": 0.019541980054024816,
+      "P14c_LGB_Fam_Rec_14": 0.17935665495699205,
+      "P19_XGB_GPU_Glob_Rec_14": 0.22693001808177704,
+      "P13_DL_Seq2Seq_MultiOut_16": 0.08,
+      "P12_Ridge_MH_Interact_15": 0.05
+    },
+    "D8_14": {
+      "P01_LGB_Glob_h16_14": 0.014811603351669854,
+      "P02_LGB_3WPool_ExactH_14": 0.04734239302416734,
+      "P04_LGB_Fam_h16_14": 0.07711529719430525,
+      "P05_LGB_Fam_4BW_14": 0.06634955386007094,
+      "P09_XGB_GPU_3WPool_14": 0.11702123134209064,
+      "P11b_CB_GPU_h16_14": 0.18336792359733314,
+      "P14b_LGB_Glob_Rec_14": 0.08820894732665042,
+      "P14c_LGB_Fam_Rec_14": 0.07415412502967618,
+      "P19_XGB_GPU_Glob_Rec_14": 0.25162892527403624,
+      "P13_DL_Seq2Seq_MultiOut_16": 0.08,
+      "P12_Ridge_MH_Interact_15": 3.9584823098200777e-19
+    },
+    "D15_16": {
+      "P01_LGB_Glob_h16_14": 0.04882092875657065,
+      "P02_LGB_3WPool_ExactH_14": 0.09003306954965135,
+      "P04_LGB_Fam_h16_14": 0.07981000213503162,
+      "P05_LGB_Fam_4BW_14": 0.08181128117769058,
+      "P09_XGB_GPU_3WPool_14": 0.09199462085569764,
+      "P11b_CB_GPU_h16_14": 0.2648628943895705,
+      "P14b_LGB_Glob_Rec_14": 0.11020118570696004,
+      "P14c_LGB_Fam_Rec_14": 0.06308791022706627,
+      "P19_XGB_GPU_Glob_Rec_14": 0.11253310747849381,
+      "P13_DL_Seq2Seq_MultiOut_16": 0.05684499972326763,
+      "P12_Ridge_MH_Interact_15": 0.0
+    }
+  },
+  "school_fallback_weights": {
+    "D1_2": {
+      "P01_LGB_Glob_h16_14": 2.862971361719535e-19,
+      "P02_LGB_3WPool_ExactH_14": 0.08227129312238397,
+      "P04_LGB_Fam_h16_14": 0.17898967710798191,
+      "P05_LGB_Fam_4BW_14": 0.11082284264008768,
+      "P09_XGB_GPU_3WPool_14": 0.15500751431790488,
+      "P11b_CB_GPU_h16_14": 0.0,
+      "P14b_LGB_Glob_Rec_14": 0.13648764652774306,
+      "P14c_LGB_Fam_Rec_14": 0.17411764137578728,
+      "P19_XGB_GPU_Glob_Rec_14": 0.1623033849081113
+    },
+    "D3_7": {
+      "P01_LGB_Glob_h16_14": 0.037773024823857984,
+      "P02_LGB_3WPool_ExactH_14": 0.04967527194163855,
+      "P04_LGB_Fam_h16_14": 0.22471856706181553,
+      "P05_LGB_Fam_4BW_14": 0.05745413479450892,
+      "P09_XGB_GPU_3WPool_14": 0.06922080100391258,
+      "P11b_CB_GPU_h16_14": 0.08597740685544888,
+      "P14b_LGB_Glob_Rec_14": 0.07574933838609234,
+      "P14c_LGB_Fam_Rec_14": 0.2420081503390083,
+      "P19_XGB_GPU_Glob_Rec_14": 0.15742330479371688
+    },
+    "D8_14": {
+      "P01_LGB_Glob_h16_14": 6.2765141391543655e-19,
+      "P02_LGB_3WPool_ExactH_14": 0.1147790832405851,
+      "P04_LGB_Fam_h16_14": 0.0825241686001856,
+      "P05_LGB_Fam_4BW_14": 0.0871338844772076,
+      "P09_XGB_GPU_3WPool_14": 0.07249679549792404,
+      "P11b_CB_GPU_h16_14": 0.19572647457109052,
+      "P14b_LGB_Glob_Rec_14": 0.14326281307021796,
+      "P14c_LGB_Fam_Rec_14": 0.10525921079890822,
+      "P19_XGB_GPU_Glob_Rec_14": 0.19881756974388087
+    },
+    "D15_16": {
+      "P01_LGB_Glob_h16_14": 0.0,
+      "P02_LGB_3WPool_ExactH_14": 0.15426116783221056,
+      "P04_LGB_Fam_h16_14": 0.10628987919136339,
+      "P05_LGB_Fam_4BW_14": 0.12509477583691953,
+      "P09_XGB_GPU_3WPool_14": 0.054157674116715224,
+      "P11b_CB_GPU_h16_14": 0.2915081465250287,
+      "P14b_LGB_Glob_Rec_14": 0.1481411772734454,
+      "P14c_LGB_Fam_Rec_14": 0.0784355821460423,
+      "P19_XGB_GPU_Glob_Rec_14": 0.04211159707827491
+    }
+  }
+}

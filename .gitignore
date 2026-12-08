@@ -1,0 +1,20 @@
+# Raw Kaggle competition data (large CSVs >100MB)
+data/*.csv
+data/*.zip
+
+# Binary model checkpoints & caches
+model/
+work_v6/**/*.npy
+work_v6/**/*.pkl
+work_v6/_tmp_*/
+catboost_info/
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

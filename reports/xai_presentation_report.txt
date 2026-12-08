@@ -1,0 +1,42 @@
+
+KỊCH BẢN THUYẾT TRÌNH VÀ NỘI DUNG SLIDE (XAI - EXPLAINABLE AI)
+Tài liệu sinh tự động phục vụ báo cáo thuyết trình và bảo vệ đề tài
+--------------------------------------------------------------------------------
+
+1. PHÂN TÍCH TOÀN CỤC (GLOBAL FEATURE IMPORTANCE):
+   * Hình ảnh minh chứng: 
+     - 'reports\figures\shap_global_beeswarm.png'
+     - 'reports\figures\shap_global_bar.png'
+   * Luận điểm trình bày:
+     - 'log_sales_rolling_mean_14' và 'log_sales_rolling_mean_7' là 2 yếu tố dẫn dắt dự báo quan trọng nhất (chiếm > 80% tác động toàn cục).
+     - Ý nghĩa nghiệp vụ bán lẻ: Doanh số bán lẻ có quán tính tiêu dùng cực kỳ mạnh. Lượng hàng bán ra trong 1-2 tuần gần nhất là "mức sàn tiêu thụ" (Baseline demand) ổn định nhất của người dân tại từng chi nhánh.
+     - Trên biểu đồ Beeswarm: Các điểm màu đỏ (giá trị rolling mean cao) phân bổ dày đặc ở phía bên phải trục 0 (SHAP value dương lớn), chứng minh mối quan hệ đồng biến vững chắc giữa mức tiêu thụ lịch sử và doanh số tương lai.
+     - Các biến chu kỳ tuần/tháng ('log_sales_lag_28', 'log_sales_lag_42') đóng vai trò giữ nhịp tuần hoàn: đúng thứ đó của 4 tuần trước và 6 tuần trước giúp mô hình dự báo chính xác các đỉnh mua sắm cuối tuần.
+
+2. GIẢI THÍCH CỤC BỘ HIỆN TƯỢNG TỰU TRƯỜNG (BACK-TO-SCHOOL SEASONALITY):
+   * Hình ảnh minh chứng: 'reports\figures\shap_waterfall_back_to_school.png'
+   * Luận điểm trình bày:
+     - Đây là ca dự báo điển hình cho thấy khả năng bắt trọn "cú sốc mùa vụ" của mô hình mà các phương pháp truyền thống thường bỏ sót.
+     - Tại siêu thị vùng Sierra vào ngày 15/08/2017:
+       + Xuất phát từ mức dự báo nền (E[f(x)] = 4.85 log sales).
+       + Biến 'family = SCHOOL AND OFFICE SUPPLIES' và 'dayofyear = 227' đóng góp SHAP value dương vượt trội (+1.25 log sales), kéo bật doanh số lên gấp nhiều lần.
+       + Biến 'onpromotion = 3' tiếp tục đóng góp thêm xung lực (+0.35 log sales), phản ánh chiến dịch kích cầu tựu trường của siêu thị.
+     - Khuyến nghị chuỗi cung ứng: Hệ thống cần lập kế hoạch phân phối hàng văn phòng phẩm về các kho khu vực Sierra từ trung tuần tháng 7 để đón đầu nhu cầu đỉnh điểm vào nửa đầu tháng 8.
+
+3. GIẢI THÍCH HIỆU ỨNG KỲ NHẬN LƯƠNG BI-WEEKLY PAYDAY:
+   * Hình ảnh minh chứng: 'reports\figures\shap_waterfall_payday.png'
+   * Luận điểm trình bày:
+     - Người lao động tại Ecuador nhận lương định kỳ vào ngày 15 và ngày cuối tháng.
+     - Mẫu dự báo siêu thị ngày 15/08/2017 chứng minh biến 'is_payday = 1' và 'day = 15' đóng góp SHAP value dương trực tiếp, tạo bước nhảy doanh số đáng kể đối với nhóm hàng thiết yếu (GROCERY I, PRODUCE, DAIRY).
+     - Ý nghĩa quản trị siêu thị: Tăng cường nhân sự thu ngân, mở thêm quầy thanh toán và bổ sung hàng tươi sống đầy kệ vào đúng các ngày 14-16 và 30-31 hàng tháng để tối đa hóa doanh thu và giảm thiểu thời gian chờ đợi của khách hàng.
+
+4. PHÂN TÍCH TƯƠNG TÁC KHUYẾN MÃI (PROMOTION DEPENDENCE & ELASTICITY):
+   * Hình ảnh minh chứng: 'reports\figures\shap_dependence_promo.png'
+   * Luận điểm trình bày:
+     - Biểu đồ phụ thuộc SHAP của 'onpromotion' cho thấy rõ quy luật hiệu suất giảm dần (Diminishing Marginal Returns):
+       + Khi số lượng mặt hàng khuyến mãi tăng từ 0 lên 20-50 sản phẩm, SHAP value tăng vọt theo độ dốc lớn (hiệu quả kích cầu tức thì).
+       + Khi khuyến mãi vượt quá 100 sản phẩm, đường cong SHAP bắt đầu đi ngang (bão hòa), do khách hàng bị phân tán chú ý và ngân sách giỏ hàng có giới hạn.
+     - Tương tác với 'promo_ratio': Khi tỷ lệ khuyến mãi hiện tại cao vượt trội so với trung bình 28 ngày qua (chấm đỏ), hiệu ứng kích cầu mạnh hơn hẳn so với khuyến mãi dàn trải kéo dài.
+     - Khuyến nghị Marketing: Nên áp dụng chiến lược khuyến mãi "sốc và dứt khoát" theo đợt ngắn hạn (Flash Sales) thay vì duy trì khuyến mãi liên tục nhiều tuần.
+--------------------------------------------------------------------------------
+Báo cáo sẵn sàng để trích xuất trực tiếp vào nội dung Slide thuyết trình PPT.

@@ -1,0 +1,84 @@
+========================================================================================
+BÁO CÁO DIỄN GIẢI NGHIỆP VỤ & KỸ THUẬT XAI NÂNG CAO — HỆ THỐNG V6 / V7 POLISH
+========================================================================================
+
+1. ĐỒNG BỘ TREESHAP & DỊCH CHUYỂN CHÂN TRỜI DỰ BÁO (h=1 vs h=16):
+   - Biểu đồ: reports/figures_v7/v7_shap_beeswarm_h16.png
+              reports/figures_v7/v7_shap_horizon_shift_h1_vs_h16.png
+   - Top 8 đặc trưng toàn cục tại chân trời h=16 (1,500 mẫu phân tầng):
+     + orig_dow_mean_8             : Mean |SHAP| = 0.8464 (28.76%)
+     + orig_rmean_7                : Mean |SHAP| = 0.2612 (8.87%)
+     + orig_ewm_005                : Mean |SHAP| = 0.2479 (8.42%)
+     + promo_rolling_mean_7        : Mean |SHAP| = 0.1982 (6.73%)
+     + orig_ewm_015                : Mean |SHAP| = 0.1191 (4.05%)
+     + orig_dow_ewm_4              : Mean |SHAP| = 0.1119 (3.80%)
+     + orig_dow_median_4           : Mean |SHAP| = 0.0961 (3.27%)
+     + orig_rmean_14               : Mean |SHAP| = 0.0813 (2.76%)
+   - Dịch chuyển nhóm đặc trưng từ h=1 (Ngày 1) -> h=16 (Ngày 16):
+     + Short Lags                    : h=1 =   8.8%  ->  h=16 =   2.2%  (Delta -6.7pp)
+     + Rolling / Trend / Cross       : h=1 =  77.9%  ->  h=16 =  69.9%  (Delta -8.0pp)
+     + Promotions                    : h=1 =   5.6%  ->  h=16 =  15.5%  (Delta +10.0pp)
+     + Fourier / Calendar / Holiday  : h=1 =   4.6%  ->  h=16 =   6.2%  (Delta +1.7pp)
+     + YoY Seasonality               : h=1 =   2.0%  ->  h=16 =   3.6%  (Delta +1.6pp)
+     + Static Entity                 : h=1 =   1.1%  ->  h=16 =   2.6%  (Delta +1.5pp)
+   - Ý nghĩa: Ở chân trời h=1, độ trễ ngắn hạn ('Short Lags') giữ tỷ trọng cao để bắt nhịp
+     tồn kho/sức mua tức thì; khi đi ra xa tới h=16, mô hình tự động giảm trọng số lag ngắn
+     và tăng cường tựa vào Rolling/Cross-Series, Fourier/Calendar/Payday và YoY Seasonality.
+
+2. COUNTERFACTUAL WHAT-IF SHAP — CHỨNG MINH GIẢI CỨU LỖI BROADCAST NGÀY 2017-08-16:
+   - Biểu đồ: reports/figures_v7/v7_shap_counterfactual_broadcast_aug16.png
+   - Ca mẫu đại diện: Store 24 (Guayaquil, vùng Coastal) | Ngành SCHOOL AND OFFICE SUPPLIES | 2017-08-16
+     + Trước khi sửa ('raw')     : onpromotion = 14 | Tổng SHAP nhóm Promo = +1.605 | Dự báo = 12.88 đơn vị (thực tế 09/08 = 0.00)
+     + Sau khi sửa ('test_fix')  : onpromotion =  0 | Tổng SHAP nhóm Promo = +0.039 | Dự báo = 0.10 đơn vị
+   - Kết luận nghiệp vụ: Lỗi broadcast ERP ngày 16/08 bơm nhầm 14 mã promo trường học trên toàn quốc.
+     Waterfall What-If chứng minh thuật toán cap lịch sử cùng thứ (+/-7d) đã triệt tiêu cú sốc SHAP ảo
+     từ biến khuyến mãi, ngăn chặn tình trạng điều phối nhầm hàng tựu trường Sierra về siêu thị vùng biển.
+
+3. ĐA DẠNG KIẾN TRÚC DEEP LEARNING (PYTORCH SEQ2SEQ P13) vs LIGHTGBM:
+   - Biểu đồ: reports/figures_v7/v7_dl_vs_gbdt_importance.png
+   - Top 6 kênh tín hiệu theo Input x Gradient Saliency trên P13 (1,000 chuỗi validation):
+     + skip_dlinear_dow_4w     : 55.07%
+     + past_log_sales          : 20.38%
+     + past_is_open            :  7.80%
+     + emb_family              :  4.98%
+     + emb_store_nbr           :  1.40%
+     + emb_city                :  1.36%
+   - So sánh phân bổ theo nhóm miền ngữ nghĩa (PyTorch Seq2Seq vs LightGBM h=16):
+     + Past Sales & Rolling        : Seq2Seq =  28.4%  |  LightGBM =  34.1%
+     + DOW / DLinear Anchor        : Seq2Seq =  57.6%  |  LightGBM =  41.6%
+     + Promotions                  : Seq2Seq =   2.2%  |  LightGBM =  15.5%
+     + Calendar / Holiday / School : Seq2Seq =   0.9%  |  LightGBM =   6.2%
+     + Static Entity               : Seq2Seq =  10.9%  |  LightGBM =   2.6%
+   - Ý nghĩa: PyTorch Seq2Seq dựa sâu vào Entity Embeddings, skip DLinear 4 tuần và tín hiệu ngoại sinh
+     tương lai (Payday/Holiday/Promo chuỗi), khác biệt rõ rệt với cấu trúc chia cây Rolling/Lag của GBDT,
+     tạo nguồn bổ sung đa dạng giúp V7 giảm thêm lỗi 5-Fold LOFO xuống 0.37356.
+
+4. META-XAI ENSEMBLE V7 & PHÂN TÍCH LÁT CẮT SAI SỐ 33 NGÀNH HÀNG:
+   - Biểu đồ: reports/figures_v7/v7_meta_ensemble_weights.png
+              reports/figures_v7/v7_error_slice_families.png
+   - Điểm 5-Fold LOFO V7: 5F = 0.37356 | 3F = 0.37395 | Fold 1 (Tháng 8) = 0.37678
+   - Dịch chuyển trọng số Meta-Ensemble qua 4 cửa sổ chân trời (D1-2 -> D3-7 -> D8-14 -> D15-16):
+     + Recursive GBDT (P14b+P14c)            : D1_2=45.4% -> D3_7=38.4% -> D8_14=35.7% -> D15_16=30.9%
+     + Multi-Horizon / Direct GBDT (LGB+XGB) : D1_2=48.7% -> D3_7=42.3% -> D8_14=39.8% -> D15_16=41.6%
+     + CatBoost GPU (P11b h=16)              : D1_2=0.0% -> D3_7=7.3% -> D8_14=16.5% -> D15_16=21.1%
+     + PyTorch Seq2Seq DL (P13)              : D1_2=5.9% -> D3_7=8.0% -> D8_14=8.0% -> D15_16=6.4%
+     + Linear Interaction Ridge (P12)        : D1_2=0.0% -> D3_7=3.9% -> D8_14=0.0% -> D15_16=0.0%
+   - Top 5 ngành hàng khó dự báo nhất (RMSLE cao nhất trên 142,560 mẫu 5-Fold LOFO):
+     + LINGERIE                      : RMSLE = 0.6123
+     + GROCERY II                    : RMSLE = 0.5684
+     + CELEBRATION                   : RMSLE = 0.5332
+     + HARDWARE                      : RMSLE = 0.5237
+     + SCHOOL AND OFFICE SUPPLIES    : RMSLE = 0.5031
+   - Top 5 ngành hàng ổn định nhất (RMSLE thấp nhất):
+     + PRODUCE                       : RMSLE = 0.1153
+     + BOOKS                         : RMSLE = 0.1168
+     + DAIRY                         : RMSLE = 0.1173
+     + GROCERY I                     : RMSLE = 0.1323
+     + BREAD/BAKERY                  : RMSLE = 0.1375
+   - Khuyến nghị vận hành & giới hạn mô hình:
+     + Các ngành hàng nhu cầu thưa thớt / thời trang / mùa vụ đột biến (LINGERIE, GROCERY II, CELEBRATION,
+       HARDWARE, SCHOOL AND OFFICE SUPPLIES) chiếm tỷ trọng lỗi lớn nhất và cần tồn kho an toàn (safety stock)
+       theo mức bất định riêng thay vì chỉ dùng điểm dự báo trung bình.
+     + Ngược lại, các nhóm hàng thiết yếu tần suất cao (PRODUCE, DAIRY, BREAD/BAKERY, BEVERAGES) đạt độ chính xác
+       rất cao, phù hợp tự động hóa đặt hàng bổ sung hàng ngày (automated replenishment).
+========================================================================================
